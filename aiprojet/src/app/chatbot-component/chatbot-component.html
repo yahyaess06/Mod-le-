@@ -1,0 +1,119 @@
+<div class="min-h-screen bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 p-6">
+  <div class="max-w-4xl mx-auto">
+    <div class="bg-white/90 backdrop-blur-xl shadow-2xl rounded-3xl border border-white/40 p-6 md:p-8 flex flex-col gap-6">
+
+      <div class="flex flex-col gap-2">
+        <h1 class="text-3xl md:text-4xl font-bold text-slate-800 tracking-tight">
+          Assistant IA
+        </h1>
+        <p class="text-slate-500 text-sm md:text-base">
+          Posez votre question, utilisez la dictée vocale ou chargez un fichier.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col gap-4 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <label class="text-indigo-700 font-semibold text-lg">
+            Poser Votre Question
+          </label>
+
+          @if (reponsechat){
+            <button
+              (click)="metrefalse()"
+              class="px-5 py-2.5 rounded-xl bg-emerald-500 text-white font-semibold shadow-md hover:bg-emerald-600 hover:scale-[1.02] transition-all duration-200">
+              Voice ON
+            </button>
+          } @else {
+            <button
+              (click)="metretrue()"
+              class="px-5 py-2.5 rounded-xl bg-slate-600 text-white font-semibold shadow-md hover:bg-slate-700 hover:scale-[1.02] transition-all duration-200">
+              Voice OFF
+            </button>
+          }
+        </div>
+
+        <input
+          [(ngModel)]="question"
+          type="text"
+          placeholder="Écrivez votre question..."
+          class="w-full px-5 py-4 text-lg bg-white border border-slate-200 rounded-2xl shadow-sm focus:outline-none focus:ring-4 focus:ring-indigo-200 focus:border-indigo-500 transition-all"
+        />
+
+        <div class="flex flex-wrap gap-3">
+          <button
+            (click)="startListening()"
+            [disabled]="isListening"
+            class="px-5 py-3 rounded-2xl bg-blue-600 text-white font-semibold shadow-md hover:bg-blue-700 hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed">
+            {{ isListening ? 'Écoute...' : 'Dictée vocale' }}
+          </button>
+
+          @if (isListening){
+            <button
+              (click)="stopListening()"
+              [disabled]="!isListening"
+              class="px-5 py-3 rounded-2xl bg-red-500 text-white font-semibold shadow-md hover:bg-red-600 hover:-translate-y-0.5 transition-all duration-200">
+              Arrêter
+            </button>
+          }
+
+          @if (speking){
+            <button
+              (click)="stopSpeaking()"
+              class="px-5 py-3 rounded-2xl bg-slate-700 text-white font-semibold shadow-md hover:bg-slate-800 hover:-translate-y-0.5 transition-all duration-200">
+              Couper la voix
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <div class="relative w-full">
+          <input
+            type="file"
+            id="file-upload"
+            (change)="uploadFile($event)"
+            class="absolute inset-0 opacity-0 w-full h-full cursor-pointer z-10"
+          />
+          <label
+            for="file-upload"
+            class="flex items-center justify-center gap-3 px-5 py-4 bg-indigo-600 text-white font-semibold rounded-2xl hover:bg-indigo-700 cursor-pointer transition-all duration-200 shadow-md hover:shadow-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M12 12v8m0-8l3 3m-3-3l-3 3M12 4v8"></path>
+            </svg>
+            Choisir un fichier
+          </label>
+        </div>
+      </div>
+
+      <div class="flex justify-start">
+        <button
+          (click)="askAgent()"
+          class="px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-bold shadow-lg hover:from-indigo-700 hover:to-blue-700 hover:-translate-y-0.5 transition-all duration-200">
+          Envoyer
+        </button>
+      </div>
+
+      <div class="w-full rounded-3xl bg-gradient-to-br from-indigo-600 via-blue-600 to-slate-800 text-white shadow-2xl p-5 min-h-[180px]">
+        @if (p) {
+          <div class="flex items-center justify-center py-8">
+            <div class="h-10 w-10 animate-spin rounded-full border-4 border-white/30 border-t-white"></div>
+            <span class="ml-3 text-lg font-medium">Analyse en cours...</span>
+          </div>
+        }
+
+        @if (response) {
+          <div class="max-w-none text-white leading-7 whitespace-pre-wrap break-words">
+            <markdown [data]="response"></markdown>
+          </div>
+        }
+
+        @if (!p && !response) {
+          <div class="flex items-center justify-center h-full text-white/80 text-center py-8">
+            La réponse s’affichera ici après l’envoi de votre question.
+          </div>
+        }
+      </div>
+
+    </div>
+  </div>
+</div>
